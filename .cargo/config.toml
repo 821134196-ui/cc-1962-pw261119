@@ -1,0 +1,6 @@
+# 本机无系统 C 工具链/链接器；使用 musl 自包含目标 + rustup 自带 rust-lld。
+[build]
+target = "x86_64-unknown-linux-musl"
+
+[target.x86_64-unknown-linux-musl]
+linker = "rust-lld"

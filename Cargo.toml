@@ -1,0 +1,32 @@
+[package]
+name = "pointwise-scheduler"
+version = "0.1.0"
+edition = "2021"
+description = "Cloud-rendering tenant scheduler: purchased-weight fair sharing, aging-based anti-starvation, bounded recovery"
+
+# Deliberately zero external dependencies: the crates.io mirror is unreachable in
+# this environment and the hot path must stay auditable. Everything is std-only.
+[dependencies]
+
+[lib]
+name = "pointwise"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pointwise-demo"
+path = "bin/demo.rs"
+
+[[bin]]
+name = "pointwise-check"
+path = "bin/check.rs"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.bench]
+inherits = "release"
+debug = true

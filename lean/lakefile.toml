@@ -1,0 +1,5 @@
+name = "pointwise-guarantee"
+
+[[lean_lib]]
+name = "Pointwise"
+globs = ["Pointwise.Fairness", "Pointwise.Aging", "Pointwise.Service", "Pointwise.Guarantee"]
